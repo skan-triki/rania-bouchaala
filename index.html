@@ -2,30 +2,41 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Rania Bouchaala | Enseignante FLE & Alphabétisation</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <meta name="description" content="Rania Bouchaala, enseignante de français langue étrangère et formatrice en alphabétisation à Bruxelles. Cours du débutant absolu à la certification, en présentiel ou en ligne.">
+  <meta name="theme-color" content="#FAF6F1">
+  <link rel="canonical" href="https://rania-fle.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_BE">
+  <meta property="og:url" content="https://rania-fle.vercel.app/">
+  <meta property="og:title" content="Rania Bouchaala | Enseignante FLE & Alphabétisation">
+  <meta property="og:description" content="Apprendre le français, c'est s'ouvrir au monde. Cours de FLE, alphabétisation et préparation aux certifications à Bruxelles.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239A5F30'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%23FAF6F1'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
   <!-- Formes organiques décoratives -->
-  <div class="shape shape-1"></div>
-  <div class="shape shape-2"></div>
-  <div class="shape shape-3"></div>
+  <div class="shape shape-1" aria-hidden="true"></div>
+  <div class="shape shape-2" aria-hidden="true"></div>
+  <div class="shape shape-3" aria-hidden="true"></div>
 
   <!-- Navigation -->
-  <nav class="nav">
-    <div class="nav-brand">Rania Bouchaala</div>
-    <ul class="nav-links">
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#accueil" class="nav-brand">Rania Bouchaala</a>
+    <ul class="nav-links" id="nav-menu">
       <li><a href="#accueil">Accueil</a></li>
       <li><a href="#profil">Profil</a></li>
       <li><a href="#specialites">Spécialités</a></li>
       <li><a href="#parcours">Parcours</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bar"></span></button>
   </nav>
 
   <!-- Hero -->
@@ -261,20 +272,20 @@
         <div class="contact-form-wrap">
           <form action="https://formsubmit.co/bouchaalarania@gmail.com" method="POST" class="contact-form">
             <input type="hidden" name="_subject" value="Nouveau message — Site FLE Rania Bouchaala">
-            <input type="hidden" name="_next" value="https://skan-triki.github.io/rania-bouchaala/">
+            <input type="hidden" name="_next" value="https://rania-fle.vercel.app/">
             <input type="hidden" name="_captcha" value="false">
             <div class="form-group">
               <label for="name">Nom</label>
               <div class="input-wrap">
                 <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                <input type="text" id="name" name="name" placeholder="Votre nom" autocomplete="name" required>
               </div>
             </div>
             <div class="form-group">
               <label for="email">Email</label>
               <div class="input-wrap">
                 <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                <input type="email" id="email" name="email" placeholder="votre@email.com" autocomplete="email" inputmode="email" required>
               </div>
             </div>
             <div class="form-group">
@@ -299,6 +310,6 @@
     <p>Rania Bouchaala — Enseignante de FLE & Formatrice en alphabétisation — Bruxelles</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

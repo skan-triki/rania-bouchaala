@@ -7,66 +7,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.nav');
   const links = document.querySelectorAll('.nav-links a');
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // --- Menu mobile ---
   if (toggle && navLinks) {
-    toggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      toggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+    const setMenu = (open) => {
+      navLinks.classList.toggle('active', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    };
+    toggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
+    links.forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) { setMenu(false); toggle.focus(); }
     });
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        toggle.textContent = '☰';
-      });
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('active') && !nav.contains(e.target)) setMenu(false);
     });
   }
 
   // --- Navbar scroll effect ---
   if (nav) {
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-    });
-  }
-
-  // --- Parallaxe sur les formes ---
-  const shapes = document.querySelectorAll('.shape');
-  if (shapes.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const y = window.scrollY;
-          shapes.forEach((shape, i) => {
-            const speed = 0.02 + (i * 0.01);
-            shape.style.transform = `translateY(${y * speed}px)`;
-          });
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   // --- Compteur animé ---
   const statNum = document.querySelector('.stat-num');
-  if (statNum && !isNaN(parseInt(statNum.textContent))) {
+  if (statNum && !reducedMotion && !isNaN(parseInt(statNum.textContent))) {
     const target = parseInt(statNum.textContent);
-    let counted = false;
     const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !counted) {
-          counted = true;
-          let current = 0;
-          const duration = 1500;
-          const step = target / (duration / 16);
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) { current = target; clearInterval(timer); }
-            statNum.textContent = Math.floor(current);
-          }, 16);
-          counterObserver.unobserve(entry.target);
-        }
-      });
+      if (!entries[0].isIntersecting) return;
+      counterObserver.disconnect();
+      const duration = 1200;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        statNum.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     });
     counterObserver.observe(statNum);
   }
